@@ -9,8 +9,12 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        background: "var(--background)",
-        foreground: "var(--foreground)",
+        bg: "#1A1A1A",
+        text: "#D1D1D1",
+        accent: "#E2FF00",
+      },
+      fontFamily: {
+        sans: ["var(--font-space-grotesk)", "Helvetica Neue", "Arial", "sans-serif"],
       },
     },
   },
