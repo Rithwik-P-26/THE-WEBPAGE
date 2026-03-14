@@ -1,5 +1,5 @@
 export const COLORS = {
-  bg: '#1A1A1A',
+  bg: '#222222',
   text: '#D1D1D1',
   accent: '#E2FF00',
   dark: '#0A0A0A',

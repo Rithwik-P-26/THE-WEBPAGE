@@ -13,27 +13,33 @@ interface NavButtonProps {
 
 export default function NavButton({ label, href, external, onTransition }: NavButtonProps) {
   const buttonRef = useRef<HTMLButtonElement>(null);
+  const transitioning = useRef(false);
   const router = useRouter();
 
   const handleClick = useCallback(() => {
+    if (transitioning.current) return;
+
     if (external) {
       window.open(href, '_blank');
       return;
     }
 
+    transitioning.current = true;
     if (buttonRef.current && onTransition) {
       const rect = buttonRef.current.getBoundingClientRect();
       onTransition(rect, href);
     } else {
       router.push(href);
     }
+    // Reset after transition completes
+    setTimeout(() => { transitioning.current = false; }, 1500);
   }, [external, href, onTransition, router]);
 
   return (
     <motion.button
       ref={buttonRef}
       onClick={handleClick}
-      className="group relative overflow-hidden border border-text/30 px-6 py-3 text-sm font-bold uppercase tracking-widest text-text transition-colors duration-300 hover:border-accent"
+      className="group relative overflow-hidden border border-text/30 bg-[#CCCCCC] px-6 py-3 text-sm font-bold uppercase tracking-widest text-black transition-colors duration-300 hover:border-accent"
       whileHover={{ scale: 1.02 }}
       whileTap={{ scale: 0.98 }}
     >

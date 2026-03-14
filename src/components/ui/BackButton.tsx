@@ -1,14 +1,28 @@
 'use client';
 
-import { useRouter } from 'next/navigation';
+import { useRef, useCallback } from 'react';
+import { usePathname } from 'next/navigation';
 import { motion } from 'framer-motion';
+import { usePageTransition } from '@/components/navigation/PageTransition';
 
 export default function BackButton() {
-  const router = useRouter();
+  const buttonRef = useRef<HTMLButtonElement>(null);
+  const pathname = usePathname();
+  const { triggerTransition, getOriginRect } = usePageTransition();
+
+  const handleClick = useCallback(() => {
+    if (!buttonRef.current) return;
+    const rect = buttonRef.current.getBoundingClientRect();
+
+    // Use the exact rect from when the user clicked the nav button to get here
+    const storedRect = getOriginRect(pathname);
+    triggerTransition(rect, '/', storedRect);
+  }, [pathname, triggerTransition, getOriginRect]);
 
   return (
     <motion.button
-      onClick={() => router.push('/')}
+      ref={buttonRef}
+      onClick={handleClick}
       className="group fixed left-4 top-4 z-50 overflow-hidden border border-accent bg-accent px-5 py-2.5 text-sm font-bold uppercase tracking-widest text-bg"
       initial={{ scale: 0, opacity: 0 }}
       animate={{ scale: 1, opacity: 1 }}

@@ -3,7 +3,7 @@
 @tailwind utilities;
 
 :root {
-  --color-bg: #1A1A1A;
+  --color-bg: #222222;
   --color-text: #D1D1D1;
   --color-accent: #E2FF00;
 }
@@ -28,7 +28,7 @@ body {
 
 ::selection {
   background: var(--color-accent);
-  color: #1A1A1A;
+  color: #222222;
 }
 
 /* Pixelated text hover effect */
